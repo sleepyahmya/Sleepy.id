@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SLEEPY-ID</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Courier+Prime:wght@700&family=Gaegu:wght@700&family=Gochi+Hand&family=Noto+Sans+Kannada:wght@400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<span class="fl" style="left:6%;top:14%">✦</span><span class="fl" style="right:8%;top:10%;animation-delay:-2s">♡</span><span class="fl" style="left:3%;top:55%;animation-delay:-4s">☾</span><span class="fl" style="right:4%;top:60%;animation-delay:-1s">✦</span><span class="fl" style="left:10%;bottom:8%;animation-delay:-3s">♡</span><span class="fl" style="right:12%;bottom:6%;animation-delay:-5s">☁</span>
+<svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="33" fill="#fff" stroke="#3b2a33" stroke-width="3.5"/><path d="M18 50C20 26 40 10 70 14c-7 9-5 21 13 36z" fill="#e84d86" stroke="#3b2a33" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 52q33-13 66 0" stroke="#3b2a33" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M17 52q33-13 66 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="71" cy="14" r="8" fill="#fff" stroke="#3b2a33" stroke-width="3.5"/><path d="M32 66q5 5 11 0M57 66q5 5 11 0M45 75q5 5 10 0" stroke="#3b2a33" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="74" r="5.5" fill="#ff8fb4"/><circle cx="73" cy="74" r="5.5" fill="#ff8fb4"/><text x="80" y="40" font-size="15" fill="#3b2a33" font-family="Chewy,cursive">z</text><text x="88" y="28" font-size="11" fill="#3b2a33" font-family="Chewy,cursive">z</text></svg>
+<h1>SLEEPY<span>-ID</span></h1>
+<p class="tag">Type on the card, tap the photo box to add your picture, and draw your signature on the line ♡</p>
+
+<div class="stage">
+ <div class="card" id="card">
+  <div class="stars" id="stars"></div>
+
+  <div class="abs ttl">PERMANENT SLEEPY-ID LICENSE</div>
+  <div class="abs no">NO. <span id="idn"></span></div>
+
+  <div class="row" style="--y:19">Issued to</div>
+  <div class="row" style="--y:24.5">Nickname</div>
+  <div class="row" style="--y:30">Date of birth</div>
+  <div class="row" style="--y:35.5">Zodiac sign</div>
+  <div class="row" style="--y:41">Date of issue</div>
+
+  <div class="f" id="name" contenteditable="true" spellcheck="false" data-max="22" data-ph="Name" style="--y:19;--fs:3"></div>
+  <div class="f" id="nick" contenteditable="true" spellcheck="false" data-max="16" data-ph="Nickname" style="--y:24.5"></div>
+  <div class="f" id="bday" contenteditable="true" inputmode="numeric" spellcheck="false" data-max="10" data-ph="MM/DD/YYYY" style="--y:30"></div>
+  <div class="f lock" id="zod" style="--y:35.5">—</div>
+  <div class="f lock" id="issued" title="Permanent date, set automatically" style="--y:41"></div>
+
+  <div class="abs hd">LICENSE OF FRIENDSHIP</div>
+  <div class="txt" style="top:52.8%">This certifies that the person named above is a fully certified friend.</div>
+  <div class="txt" style="top:61.5%;text-align:center;letter-spacing:.08em">IMPORTANT</div>
+  <div class="txt" style="top:65.3%">This ID is for fun only, not serious. It is not an official document.</div>
+
+  <div class="photo" id="photo" role="button" tabindex="0" aria-label="Add your photo"><img class="photo-image" id="photo-image" alt="" aria-hidden="true"><div class="hint" data-html2canvas-ignore="true">Submit Photo</div></div>
+  <div class="abs pcap">Photograph of Authorized friend</div>
+  <i class="tape" style="left:4.5%;top:12%"></i><i class="tape" style="left:40.5%;top:76.5%"></i>
+
+  <div class="sigpad" id="sigpad"><canvas id="sigc" aria-label="Draw your signature here"></canvas><div class="sigph" data-html2canvas-ignore="true">draw your signature ✎</div></div>
+  <div class="abs sline"></div>
+  <div class="abs scap">Signature of Authorized friend</div>
+ </div>
+</div>
+
+<div class="tools" role="group" aria-label="Signature pen">
+ <span>signature pen</span>
+ <button type="button" class="dot" style="--c:#2b2226" data-c="#2b2226" aria-pressed="true" aria-label="Black ink"></button>
+ <button type="button" class="dot" style="--c:#e84d86" data-c="#e84d86" aria-pressed="false" aria-label="Pink ink"></button>
+ <button type="button" class="dot" style="--c:#3b6fd9" data-c="#3b6fd9" aria-pressed="false" aria-label="Blue ink"></button>
+ <button type="button" class="dot" style="--c:#8a4fd6" data-c="#8a4fd6" aria-pressed="false" aria-label="Purple ink"></button>
+ <button type="button" class="mini" id="undo">undo</button>
+ <button type="button" class="mini" id="clr">clear</button>
+</div>
+<div class="tools" role="group" aria-label="Card color" style="margin-top:10px">
+ <span>card color</span>
+ <button type="button" class="dot" style="--c:#f2a7c0" data-theme="pink" aria-pressed="true" aria-label="Pink card"></button>
+ <button type="button" class="dot" style="--c:#f6d860" data-theme="yellow" aria-pressed="false" aria-label="Yellow card"></button>
+ <button type="button" class="dot" style="--c:#8ec5ee" data-theme="blue" aria-pressed="false" aria-label="Blue card"></button>
+ <button type="button" class="dot" style="--c:#98d49a" data-theme="green" aria-pressed="false" aria-label="Green card"></button>
+</div>
+<input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<button id="dl" type="button">DOWNLOAD MY ID</button>
+
+<div class="result" id="result">
+ <p>Your ID is ready. If it didn't download, <a id="download-link" href="#" download>download your Sleepy-ID here</a>.</p>
+</div>
+<p class="credit">Sleepy-ID made with ♡ by Princess J. Lapiz</p>
+<p class="fine">Sleepy-ID is a fictional ID made for fun and friendship only. It is not an official identification document. Your personal details, photo, and signature stay in your browser.<span id="stats-notice" hidden> Anonymous page views and ID generations are counted in Google Sheets.</span> This is a live preview; the real site will use your final template artwork.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
